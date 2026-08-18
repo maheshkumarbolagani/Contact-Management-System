@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Management System</title>
+    <meta name="description" content="A modern Contact Management System for managing contacts, groups, and interactions.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <span class="material-icons-round">contacts</span>
+            </div>
+            <div class="brand-text">
+                <h1>ContactHub</h1>
+                <span>Management System</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-page="dashboard" id="nav-dashboard">
+                <span class="material-icons-round">dashboard</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-page="contacts" id="nav-contacts">
+                <span class="material-icons-round">people</span>
+                <span>Contacts</span>
+            </a>
+            <a href="#" class="nav-item" data-page="groups" id="nav-groups">
+                <span class="material-icons-round">group_work</span>
+                <span>Groups</span>
+            </a>
+            <a href="#" class="nav-item" data-page="interactions" id="nav-interactions">
+                <span class="material-icons-round">forum</span>
+                <span>Interactions</span>
+            </a>
+            <a href="#" class="nav-item" data-page="audit" id="nav-audit">
+                <span class="material-icons-round">history</span>
+                <span>Audit Log</span>
+            </a>
+            <a href="#" class="nav-item" data-page="normalization" id="nav-normalization">
+                <span class="material-icons-round">account_tree</span>
+                <span>Normalization</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="db-status" id="dbStatus">
+                <span class="status-dot"></span>
+                <span>Checking DB...</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <span class="material-icons-round">menu</span>
+                </button>
+                <div class="header-intro">
+                    <span class="eyebrow">Operations Workspace</span>
+                    <strong>Relationship Management</strong>
+                </div>
+                <div class="search-box" id="globalSearch">
+                    <span class="material-icons-round">search</span>
+                    <input type="text" placeholder="Search contacts..." id="searchInput">
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="header-pill">
+                    <span class="material-icons-round">verified</span>
+                    Live sync
+                </div>
+                <div class="header-user">
+                    <div class="user-avatar">M</div>
+                    <div class="user-meta">
+                        <strong>Mahesh</strong>
+                        <span>Workspace owner</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <div class="page-content">
+
+            <!-- Dashboard Page -->
+            <section class="page active" id="page-dashboard">
+                <div class="page-header">
+                    <div>
+                        <span class="eyebrow">Overview</span>
+                        <h2>Dashboard</h2>
+                        <p>Overview of your contact management system</p>
+                    </div>
+                </div>
+
+                <div class="hero-panel">
+                    <div class="hero-copy">
+                        <span class="hero-kicker">Designed for daily workflows</span>
+                        <h3>Keep your contacts, groups, and conversations in one calm workspace.</h3>
+                        <p>Track important relationships, stay on top of recent activity, and keep your records organized without losing clarity.</p>
+                    </div>
+                    <div class="hero-metrics">
+                        <div class="hero-metric-card">
+                            <span>Data health</span>
+                            <strong id="heroStatusLabel">Connected</strong>
+                            <p>Database status and activity updates appear in real time.</p>
+                        </div>
+                        <div class="hero-metric-card">
+                            <span>Focus</span>
+                            <strong>Daily visibility</strong>
+                            <p>Recent interactions and group distribution stay surfaced automatically.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-grid" id="statsGrid">
+                    <div class="stat-card stat-contacts">
+                        <div class="stat-icon"><span class="material-icons-round">people</span></div>
+                        <div class="stat-info">
+                            <span class="stat-caption">People directory</span>
+                            <span class="stat-value" id="statContacts">0</span>
+                            <span class="stat-label">Total Contacts</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-groups">
+                        <div class="stat-icon"><span class="material-icons-round">group_work</span></div>
+                        <div class="stat-info">
+                            <span class="stat-caption">Organization</span>
+                            <span class="stat-value" id="statGroups">0</span>
+                            <span class="stat-label">Groups</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-interactions">
+                        <div class="stat-icon"><span class="material-icons-round">forum</span></div>
+                        <div class="stat-info">
+                            <span class="stat-caption">Activity stream</span>
+                            <span class="stat-value" id="statInteractions">0</span>
+                            <span class="stat-label">Interactions</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><span class="material-icons-round">schedule</span> Recent Interactions</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="activity-list" id="recentInteractions">
+                                <div class="empty-state"><span class="material-icons-round">hourglass_empty</span><p>Loading...</p></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><span class="material-icons-round">pie_chart</span> Group Distribution</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="group-chart" id="groupChart">
+                                <div class="empty-state"><span class="material-icons-round">hourglass_empty</span><p>Loading...</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contacts Page -->
+            <section class="page" id="page-contacts">
+                <div class="page-header">
+                    <div>
+                        <span class="eyebrow">Directory</span>
+                        <h2>Contacts</h2>
+                        <p>Manage your contacts</p>
+                    </div>
+                    <button class="btn btn-primary" id="addContactBtn">
+                        <span class="material-icons-round">person_add</span>
+                        Add Contact
+                    </button>
+                </div>
+                <div class="card">
+                    <div class="card-body table-container">
+                        <table class="data-table" id="contactsTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Address</th>
+                                    <th>Groups</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="contactsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Groups Page -->
+            <section class="page" id="page-groups">
+                <div class="page-header">
+                    <div>
+                        <span class="eyebrow">Segmentation</span>
+                        <h2>Groups</h2>
+                        <p>Organize contacts into groups</p>
+                    </div>
+                    <button class="btn btn-primary" id="addGroupBtn">
+                        <span class="material-icons-round">add_circle</span>
+                        Add Group
+                    </button>
+                </div>
+                <div class="groups-grid" id="groupsGrid"></div>
+            </section>
+
+            <!-- Interactions Page -->
+            <section class="page" id="page-interactions">
+                <div class="page-header">
+                    <div>
+                        <span class="eyebrow">Timeline</span>
+                        <h2>Interactions</h2>
+                        <p>Track all contact interactions</p>
+                    </div>
+                    <button class="btn btn-primary" id="addInteractionBtn">
+                        <span class="material-icons-round">add_comment</span>
+                        Log Interaction
+                    </button>
+                </div>
+                <div class="card">
+                    <div class="card-body table-container">
+                        <table class="data-table" id="interactionsTable">
+                            <thead>
+                                <tr>
+                                    <th>Contact</th>
+                                    <th>Type</th>
+                                    <th>Date</th>
+                                    <th>Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody id="interactionsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Audit Log Page -->
+            <section class="page" id="page-audit">
+                <div class="page-header">
+                    <div>
+                        <span class="eyebrow">Governance</span>
+                        <h2>Audit Log</h2>
+                        <p>System activity tracking</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body table-container">
+                        <table class="data-table" id="auditTable">
+                            <thead>
+                                <tr>
+                                    <th>Log ID</th>
+                                    <th>Action</th>
+                                    <th>Table</th>
+                                    <th>Record ID</th>
+                                    <th>Timestamp</th>
+                                </tr>
+                            </thead>
+                            <tbody id="auditBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Normalization Page -->
+            <section class="page" id="page-normalization">
+                <div class="page-header">
+                    <div>
+                        <span class="eyebrow">Theory</span>
+                        <h2>Normalization Forms</h2>
+                        <p>Step-by-step normalization of the Contact Management System database</p>
+                    </div>
+                </div>
+
+                <!-- NF Tabs -->
+                <div class="nf-tabs" id="nfTabs">
+                    <button class="nf-tab active" data-nf="unnormalized"><span class="nf-tab-num">UNF</span>Unnormalized</button>
+                    <button class="nf-tab" data-nf="1nf"><span class="nf-tab-num">1NF</span>First Normal</button>
+                    <button class="nf-tab" data-nf="2nf"><span class="nf-tab-num">2NF</span>Second Normal</button>
+                    <button class="nf-tab" data-nf="3nf"><span class="nf-tab-num">3NF</span>Third Normal</button>
+                    <button class="nf-tab" data-nf="bcnf"><span class="nf-tab-num">BCNF</span>Boyce-Codd</button>
+                </div>
+
+                <!-- NF Content Panels -->
+                <div id="nfContent"></div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Modal Title</h3>
+                <button class="modal-close" id="modalClose">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
